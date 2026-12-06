@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Coverage
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Git
+.git/
+
+# Cache
+.cache/
+.nyc_output/
+
+# Package managers
+.pnpm-store/
+.npm/
+
+# Temporary
+tmp/
+temp/
+
+# Uploads
+uploads/
+
+# Generated files
+generated/
+
+# Prisma
+prisma/migrations/
+
+# TypeORM
+*.sqlite
+*.db
+
+# Docker volumes
+docker-data/
+
+# Test output
+test-results/
+
+# Misc
+*.tgz

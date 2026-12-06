@@ -1,0 +1,47 @@
+{
+  "name": "logira-sdk",
+  "version": "1.0.0",
+  "description": "Official Node.js SDK for Logira — structured, per-project log ingestion",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "consume-test": "ts-node scripts/consume-test.ts"
+  },
+  "keywords": [
+    "logira",
+    "logger",
+    "logging",
+    "structured-logging",
+    "observability"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logira/logira-sdk-nodejs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/logira/logira-sdk-nodejs/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}
