@@ -255,12 +255,41 @@ export class Logger {
       }
     }
     this.service = svc;
-    // Omit hostname entirely rather than sending a misleading sentinel when the OS
-    // returns an empty string (some minimal container environments).
-    this.hostname = os.hostname() || undefined;
-    // Stamp environment once at construction time for consistency across all entries.
-    // Changing process.env.NODE_ENV after construction has no effect on this logger.
-    this.environment = process.env.NODE_ENV;
+    // Sanitize hostname the same way as service: strip non-printable ASCII and cap
+    // length. os.hostname() is OS-controlled and typically safe, but no external
+    // value should bypass the payload-size guard applied to other string fields.
+    // Omit entirely rather than sending a misleading sentinel for empty strings
+    // (some minimal container environments return "").
+    let rawHostname: string | undefined = os.hostname() || undefined;
+    if (rawHostname) {
+      const strippedHostname = rawHostname.replace(PRINTABLE_ASCII_RE, '');
+      if (strippedHostname !== rawHostname) {
+        this._diag('[logira-sdk] hostname contained non-printable characters — stripped');
+        rawHostname = strippedHostname || undefined;
+      }
+      if (rawHostname && rawHostname.length > MAX_SERVICE_LENGTH) {
+        this._diag(`[logira-sdk] hostname exceeds ${MAX_SERVICE_LENGTH} characters — truncated`);
+        rawHostname = rawHostname.slice(0, MAX_SERVICE_LENGTH);
+      }
+    }
+    this.hostname = rawHostname;
+    // Sanitize NODE_ENV the same way as service: strip non-printable ASCII and cap
+    // length. The value is developer-controlled but should not reach the backend
+    // with arbitrary content. Stamp once at construction — changing process.env
+    // after construction has no effect on this logger.
+    let rawEnvironment: string | undefined = process.env.NODE_ENV;
+    if (rawEnvironment) {
+      const strippedEnv = rawEnvironment.replace(PRINTABLE_ASCII_RE, '');
+      if (strippedEnv !== rawEnvironment) {
+        this._diag('[logira-sdk] NODE_ENV contained non-printable characters — stripped');
+        rawEnvironment = strippedEnv || undefined;
+      }
+      if (rawEnvironment && rawEnvironment.length > MAX_SERVICE_LENGTH) {
+        this._diag(`[logira-sdk] NODE_ENV exceeds ${MAX_SERVICE_LENGTH} characters — truncated`);
+        rawEnvironment = rawEnvironment.slice(0, MAX_SERVICE_LENGTH);
+      }
+    }
+    this.environment = rawEnvironment;
 
     const resolvedFlushInterval = safeFiniteInt(config.flushInterval, 5000, msg => this._diag(msg));
     const clampedFlushInterval = Math.max(resolvedFlushInterval, 100);
@@ -333,8 +362,16 @@ export class Logger {
     if (traceId != null) {
       // Coerce to string, strip non-printable chars, and cap length to prevent
       // oversized trace IDs from causing 413 errors (same treatment as custom levels).
-      const coerced = String(traceId).replace(PRINTABLE_ASCII_RE, '').slice(0, MAX_TRACE_ID_LENGTH);
-      safeTraceId = coerced || undefined;
+      // Wrap in try/catch — a traceId with a throwing toString() / [Symbol.toPrimitive]
+      // must not propagate out of enqueue() to the caller (same defensive pattern as
+      // custom() level coercion). On failure the trace ID is silently dropped; the
+      // log entry is still sent.
+      try {
+        const coerced = String(traceId).replace(PRINTABLE_ASCII_RE, '').slice(0, MAX_TRACE_ID_LENGTH);
+        safeTraceId = coerced || undefined;
+      } catch {
+        this._diag('[logira-sdk] traceId could not be converted to a string — trace ID dropped from entry');
+      }
     }
     return {
       level,
