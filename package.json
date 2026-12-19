@@ -1,6 +1,6 @@
 {
   "name": "logira-sdk",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Official Node.js SDK for Logira — structured, per-project log ingestion",
   "type": "commonjs",
   "main": "dist/index.js",
@@ -31,10 +31,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/logira/logira-sdk-nodejs.git"
+    "url": "git+https://github.com/logirasdk/logira-sdk-nodejs.git"
   },
   "bugs": {
-    "url": "https://github.com/logira/logira-sdk-nodejs/issues"
+    "url": "https://github.com/logirasdk/logira-sdk-nodejs/issues"
   },
   "engines": {
     "node": ">=18.0.0"
