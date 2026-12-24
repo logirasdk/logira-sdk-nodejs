@@ -1,6 +1,6 @@
 # logira-sdk
 
-Official Node.js SDK for [Logira](https://logira.com) — structured, per-project log ingestion.
+Official Node.js SDK for [Logira](https://logirasdk.com) — structured, per-project log ingestion.
 
 ## Installation
 
@@ -31,7 +31,7 @@ logger.debug('Cache miss', { key: 'user:123' });
 | `service`       | `string`                   | —                        | Service name attached to every log entry                                   |
 | `batchSize`     | `number`                   | `20`                     | Flush when the queue reaches this many entries                             |
 | `flushInterval` | `number`                   | `5000`                   | Interval between automatic flushes (ms)                                    |
-| `endpoint`      | `string`                   | `http://localhost:3000`  | Logira API base URL                                                        |
+| `endpoint`      | `string`                   | `https://api.logirasdk.com` | Logira API base URL                                                        |
 | `environment`   | —                          | `process.env.NODE_ENV`   | Stamped once at construction; changing `NODE_ENV` after construction has no effect |
 | `onError`       | `(message: string) => void`| —                        | Callback for SDK diagnostics; replaces `console.error` for operational messages |
 

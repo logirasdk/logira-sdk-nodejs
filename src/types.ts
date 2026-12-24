@@ -12,7 +12,7 @@ export interface LoggerConfig {
    * with a custom path prefix (e.g. `https://proxy.example.com/logira`), include
    * the prefix but omit `/v1`.
    *
-   * @example 'https://api.logira.com'
+   * @example 'https://api.logirasdk.com'
    * @example 'https://proxy.example.com/logira'  // proxy strips /logira prefix
    */
   endpoint?: string;

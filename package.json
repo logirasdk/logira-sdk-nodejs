@@ -28,6 +28,8 @@
     "structured-logging",
     "observability"
   ],
+  "author": "logirasdk",
+  "homepage": "https://github.com/logirasdk/logira-sdk-nodejs",
   "license": "MIT",
   "repository": {
     "type": "git",
